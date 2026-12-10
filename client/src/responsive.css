@@ -1,0 +1,858 @@
+/* Shared viewport sizing keeps the mail list and admin page inside the visible screen. */
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.main-shell,
+.mail-workspace,
+.mail-list-pane,
+.detail-pane {
+  min-width: 0;
+  min-height: 0;
+}
+
+.email-list,
+.message-view,
+.admin-page {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-page {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Use one mail pane when two columns would make either column too narrow. */
+@media (max-width: 960px) {
+  .mail-workspace:not(.detail-open) .detail-pane {
+    display: none;
+  }
+
+  .mail-workspace:not(.detail-open) .mail-list-pane {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .mail-workspace.detail-open .mail-list-pane {
+    display: none;
+  }
+
+  .mail-workspace.detail-open .detail-pane {
+    display: block;
+    flex: 1 1 100%;
+  }
+
+  .back-button {
+    display: grid;
+  }
+
+  .admin-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tablet and phone layout. */
+@media (max-width: 800px) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    min-height: 64px;
+    height: 64px;
+    flex-basis: 64px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+
+  .menu-toggle,
+  .icon-button,
+  .round-action,
+  .toolbar-icon,
+  .table-action {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .menu-toggle {
+    flex: 0 0 44px;
+  }
+
+  .search-wrap {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: 44px;
+  }
+
+  .search-wrap input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .topbar-actions {
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+
+  .profile-chip {
+    min-height: 44px;
+  }
+
+  .mail-workspace {
+    padding: 12px;
+  }
+
+  .email-list {
+    min-height: 0;
+  }
+
+  .email-row {
+    min-height: 76px;
+    height: auto;
+    padding: 10px 9px;
+    gap: 8px;
+  }
+
+  .email-row .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .star-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sender-name,
+  .email-subject {
+    font-size: 12px;
+  }
+
+  .email-preview {
+    font-size: 11px;
+  }
+
+  .row-date {
+    font-size: 10px;
+  }
+
+  .list-heading {
+    padding: 18px 16px 15px;
+  }
+
+  .list-heading h1 {
+    font-size: 22px;
+  }
+
+  .list-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .list-toolbar {
+    min-height: 48px;
+    height: auto;
+    flex-wrap: wrap;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+
+  .toolbar-button,
+  .page-arrow {
+    min-height: 40px;
+  }
+
+  .toolbar-button {
+    font-size: 12px;
+  }
+
+  .results-count {
+    font-size: 10px;
+  }
+
+  .message-toolbar {
+    min-height: 52px;
+    height: auto;
+    flex-basis: 52px;
+    padding-inline: 8px;
+  }
+
+  .message-toolbar-actions {
+    gap: 2px;
+  }
+
+  .message-position {
+    font-size: 10px;
+    text-align: right;
+  }
+
+  .message-content {
+    padding: 20px 16px 26px;
+  }
+
+  .message-subject-row h2 {
+    font-size: 20px;
+  }
+
+  .sender-details strong {
+    font-size: 12px;
+  }
+
+  .sender-details span,
+  .message-recipients {
+    font-size: 11px;
+  }
+
+  .message-body {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .attachment-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+  }
+
+  .reply-actions {
+    flex-wrap: wrap;
+  }
+
+  .reply-actions .outline-button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .admin-page {
+    padding: 22px 18px 28px;
+  }
+
+  .admin-heading h1 {
+    font-size: 24px;
+  }
+
+  .admin-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .users-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+  }
+
+  .users-table {
+    min-width: 610px;
+  }
+
+  .modal-scrim {
+    padding: max(12px, env(safe-area-inset-top)) 12px
+      max(12px, env(safe-area-inset-bottom));
+  }
+
+  .modal-card {
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  .modal-header {
+    min-height: 64px;
+    height: auto;
+    padding: 10px 14px;
+  }
+
+  .profile-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compose-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .compose-window {
+    width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top));
+    border-radius: 14px 14px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .compose-titlebar {
+    min-height: 52px;
+    height: auto;
+    flex-basis: 52px;
+    padding-inline: 12px;
+  }
+
+  .compose-fields {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-inline: 12px;
+  }
+
+  .compose-line {
+    min-height: 48px;
+    gap: 8px;
+  }
+
+  .compose-line input,
+  .compose-body,
+  .profile-form input,
+  .admin-form input,
+  .admin-form select,
+  .dept-form input,
+  .modal-search input {
+    font-size: 16px;
+  }
+
+  .compose-body {
+    min-height: 120px;
+    margin-inline: 12px;
+    width: calc(100% - 24px);
+  }
+
+  .compose-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .compose-footer > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .send-button,
+  .compose-tool,
+  .save-draft,
+  .person-mail,
+  .logout-row {
+    min-height: 44px;
+  }
+
+  .compose-tool {
+    width: 44px;
+  }
+
+  .toast {
+    width: calc(100vw - 24px);
+    max-width: 440px;
+    justify-content: center;
+    text-align: center;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+/* Phone-sized forms, cards, and navigation drawer. */
+@media (max-width: 640px) {
+  .sidebar {
+    left: 0;
+    width: min(280px, calc(100vw - 48px));
+    height: 100dvh;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(-105%);
+  }
+
+  .sidebar-open {
+    left: 0;
+    transform: translateX(0);
+  }
+
+  .mobile-close {
+    display: grid;
+  }
+
+  .topbar {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+
+  .menu-toggle {
+    flex: 0 0 42px;
+    width: 42px;
+    min-width: 42px;
+  }
+
+  .search-wrap {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .search-wrap kbd,
+  .notification-button {
+    display: none;
+  }
+
+  .top-divider {
+    display: none;
+  }
+
+  .profile-chip {
+    padding: 0;
+    gap: 0;
+  }
+
+  .profile-chip .avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .profile-chip > svg {
+    display: none;
+  }
+
+  .mail-workspace {
+    padding: 8px;
+  }
+
+  .list-heading {
+    padding: 16px 12px 13px;
+  }
+
+  .list-heading h1 {
+    font-size: 21px;
+  }
+
+  .list-heading p {
+    max-width: 250px;
+  }
+
+  .email-row {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+
+  .email-row .avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sender-name,
+  .email-subject {
+    font-size: 12px;
+  }
+
+  .email-preview {
+    font-size: 11px;
+  }
+
+  .row-date {
+    font-size: 9px;
+  }
+
+  .star-button {
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .message-content {
+    padding: 17px 12px 24px;
+  }
+
+  .message-subject-row h2 {
+    font-size: 19px;
+  }
+
+  .message-sender-row {
+    gap: 8px;
+  }
+
+  .message-time {
+    max-width: 110px;
+    white-space: normal;
+    text-align: right;
+    font-size: 10px;
+  }
+
+  .message-recipients {
+    margin-left: 40px;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-page {
+    padding: 17px 12px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .admin-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .admin-heading h1 {
+    font-size: 23px;
+  }
+
+  .admin-heading p {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .admin-date {
+    font-size: 11px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .stat-card {
+    min-width: 0;
+    min-height: 118px;
+    height: auto;
+    padding: 12px 10px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-rows: 22px 30px auto;
+    column-gap: 7px;
+  }
+
+  .stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stat-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .stat-card > strong {
+    font-size: 20px;
+  }
+
+  .stat-card > small {
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .stat-decoration {
+    right: 8px;
+    bottom: -14px;
+  }
+
+  .admin-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .admin-card-head {
+    gap: 10px;
+    padding: 15px 13px;
+  }
+
+  .admin-card-head h2 {
+    font-size: 14px;
+  }
+
+  .admin-card-head p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .small-primary,
+  .small-outline {
+    min-height: 42px;
+    padding-inline: 10px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .admin-form {
+    padding: 14px 13px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .admin-form label,
+  .profile-form label {
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .admin-form input,
+  .admin-form select,
+  .profile-form input,
+  .dept-form input {
+    height: 46px;
+    padding-inline: 12px;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .form-actions .primary-button,
+  .form-actions .text-button,
+  .profile-save,
+  .profile-form .outline-button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .users-table {
+    min-width: 610px;
+  }
+
+  .users-table th {
+    font-size: 10px;
+  }
+
+  .users-table td {
+    font-size: 11px;
+  }
+
+  .staff-cell strong {
+    font-size: 11px;
+  }
+
+  .staff-cell span {
+    font-size: 10px;
+  }
+
+  .department-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .department-row {
+    min-height: 50px;
+    gap: 7px;
+  }
+
+  .department-row > div strong {
+    font-size: 11px;
+  }
+
+  .department-row > div small,
+  .department-members {
+    font-size: 10px;
+  }
+
+  .admin-note {
+    align-items: flex-start;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .modal-search {
+    height: 44px;
+  }
+
+  .person-row {
+    min-height: 56px;
+  }
+
+  .person-info strong {
+    font-size: 12px;
+  }
+
+  .person-info span,
+  .person-info small {
+    font-size: 10px;
+  }
+
+  .person-mail {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .person-mail span {
+    display: none;
+  }
+
+  .profile-summary strong {
+    font-size: 13px;
+  }
+
+  .profile-summary span,
+  .profile-summary small {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-form {
+    padding: 16px 14px;
+  }
+
+  .logout-row {
+    width: calc(100% - 28px);
+    min-height: 46px;
+    margin-inline: 14px;
+    font-size: 12px;
+  }
+
+  .login-screen {
+    min-height: 100dvh;
+  }
+
+  .login-right {
+    min-height: 100dvh;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: column;
+    padding: max(24px, env(safe-area-inset-top)) 20px
+      max(20px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-login-brand {
+    margin: 0 0 clamp(24px, 6vh, 48px);
+  }
+
+  .login-form-wrap {
+    width: min(100%, 420px);
+    margin: 0 auto;
+  }
+
+  .login-form-wrap h2 {
+    font-size: 24px;
+  }
+
+  .login-subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+  }
+
+  .login-form {
+    gap: 16px;
+  }
+
+  .login-form > label {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .input-with-icon {
+    min-height: 48px;
+    height: 48px;
+    padding-inline: 12px;
+    border-radius: 8px;
+  }
+
+  .input-with-icon input {
+    font-size: 16px;
+  }
+
+  .primary-button.login-submit {
+    min-height: 48px;
+    height: 48px;
+    font-size: 14px;
+  }
+
+  .no-account {
+    margin-top: 20px;
+    font-size: 12px;
+  }
+
+  .contact-admin-link {
+    min-height: 40px;
+    padding: 8px 3px;
+  }
+
+  .login-legal {
+    margin-top: 22px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .login-side-footer {
+    position: static;
+    margin-top: auto;
+    padding: 26px 0 0;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat-card:last-child {
+    grid-column: auto;
+  }
+
+  .admin-page {
+    padding-inline: 10px;
+  }
+
+  .admin-card-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .admin-card-head > div {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .list-toolbar .results-count {
+    font-size: 9px;
+  }
+
+  .message-time {
+    max-width: 90px;
+  }
+}
+
+@media (max-width: 800px) and (orientation: landscape) and (max-height: 500px) {
+  .login-right {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .mobile-login-brand {
+    margin-bottom: 16px;
+  }
+
+  .login-subtitle {
+    margin-bottom: 12px;
+  }
+
+  .login-form {
+    gap: 10px;
+  }
+
+  .login-side-footer {
+    padding-top: 14px;
+  }
+}
